@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقسيم العملاء - Customer Segmentation</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#fff; --text:#1f2937; --muted:#6b7280; --primary:#4f46e5; --line:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e5e7eb; --muted:#94a3b8; --primary:#818cf8; --line:#334155; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Tahoma,Arial,sans-serif; background:var(--bg); color:var(--text); }
+  header { background:var(--primary); color:#fff; padding:28px 16px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:1.7rem; }
+  header p { margin:0; opacity:.9; }
+  main { max-width:1000px; margin:24px auto; padding:0 16px; display:grid; gap:20px; grid-template-columns:1fr 1fr; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .full { grid-column:1 / -1; }
+  h2 { margin-top:0; font-size:1.2rem; }
+  label { display:block; margin:14px 0 6px; font-weight:600; }
+  input { width:100%; padding:11px; font-size:1rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--text); }
+  button { margin-top:18px; width:100%; padding:12px; font-size:1.05rem; border:0; border-radius:8px; background:var(--primary); color:#fff; cursor:pointer; }
+  button:hover { opacity:.92; }
+  .result { margin-top:18px; padding:16px; border-radius:10px; border:2px solid var(--primary); }
+  .result h3 { margin:0 0 6px; color:var(--primary); }
+  .error { margin-top:14px; color:#dc2626; }
+  img { max-width:100%; border-radius:8px; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; }
+  .stat { flex:1; min-width:120px; text-align:center; padding:12px; border:1px solid var(--line); border-radius:10px; }
+  .stat b { display:block; font-size:1.4rem; color:var(--primary); }
+  .stat span { color:var(--muted); font-size:.85rem; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:10px; border-bottom:1px solid var(--line); text-align:center; }
+  th { color:var(--muted); font-weight:600; }
+  @media (max-width:760px) { main { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>نظام تقسيم العملاء</h1>
+  <p>Customer Segmentation using K-Means Clustering</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>اعرف شريحة العميل</h2>
+    <form method="post">
+      <label for="income">الدخل السنوي (بالألف دولار)</label>
+      <input id="income" name="income" type="number" step="any" placeholder="مثال: 60" value="{{ form.income }}" required>
+      <label for="spending">نقاط الإنفاق (1 - 100)</label>
+      <input id="spending" name="spending" type="number" step="any" placeholder="مثال: 75" value="{{ form.spending }}" required>
+      <button type="submit">تحديد الشريحة</button>
+    </form>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if result %}
+    <div class="result">
+      <h3>{{ result.name }} (Cluster {{ result.cluster }})</h3>
+      <p>{{ result.desc }}</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>أداء النموذج</h2>
+    <div class="stats">
+      <div class="stat"><b>{{ meta.k }}</b><span>عدد الشرائح (K)</span></div>
+      <div class="stat"><b>{{ meta.silhouette }}</b><span>Silhouette Score</span></div>
+      <div class="stat"><b>{{ meta.n_customers }}</b><span>عدد العملاء</span></div>
+    </div>
+    <p style="color:var(--muted)">كلما اقترب Silhouette Score من 1 كانت الشرائح أوضح وأكثر انفصالًا.</p>
+  </section>
+
+  <section class="card">
+    <h2>الشرائح على الرسم</h2>
+    <img src="{{ url_for('static', filename='clusters.png') }}" alt="clusters">
+  </section>
+
+  <section class="card">
+    <h2>اختيار عدد الشرائح K</h2>
+    <img src="{{ url_for('static', filename='elbow.png') }}" alt="elbow">
+  </section>
+
+  <section class="card full">
+    <h2>ملخص الشرائح</h2>
+    <table>
+      <tr><th>الشريحة</th><th>الاسم</th><th>متوسط الدخل</th><th>متوسط الإنفاق</th><th>العدد</th></tr>
+      {% for id, c in meta.clusters.items() %}
+      <tr><td>{{ id }}</td><td>{{ c.name }}</td><td>{{ c.income }}</td><td>{{ c.spending }}</td><td>{{ c.size }}</td></tr>
+      {% endfor %}
+    </table>
+  </section>
+</main>
+</body>
+</html>
