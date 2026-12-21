@@ -1,0 +1,64 @@
+{
+  "k": 5,
+  "silhouette": 0.653,
+  "n_customers": 200,
+  "inertia": 31.53,
+  "clusters": {
+    "0": {
+      "name": "عملاء مميزون (VIP)",
+      "desc": "دخل مرتفع وإنفاق مرتفع - استهدفهم بعروض حصرية",
+      "name_en": "VIP Customers",
+      "desc_en": "High income, high spending - target with exclusive offers",
+      "income": 85.7,
+      "spending": 80.1,
+      "size": 45
+    },
+    "1": {
+      "name": "منفقون متحمسون",
+      "desc": "دخل منخفض وإنفاق مرتفع - يحبون العروض والخصومات",
+      "name_en": "Enthusiastic Spenders",
+      "desc_en": "Low income, high spending - love deals and discounts",
+      "income": 24.8,
+      "spending": 79.5,
+      "size": 34
+    },
+    "2": {
+      "name": "عملاء اقتصاديون",
+      "desc": "دخل منخفض وإنفاق منخفض - حساسون للسعر",
+      "name_en": "Budget Customers",
+      "desc_en": "Low income, low spending - price sensitive",
+      "income": 26.6,
+      "spending": 20.5,
+      "size": 41
+    },
+    "3": {
+      "name": "أثرياء حذرون",
+      "desc": "دخل مرتفع وإنفاق منخفض - فرصة لزيادة المبيعات بحملات مخصصة",
+      "name_en": "Careful Wealthy",
+      "desc_en": "High income, low spending - opportunity for targeted campaigns",
+      "income": 87.2,
+      "spending": 18.9,
+      "size": 36
+    },
+    "4": {
+      "name": "عملاء عاديون",
+      "desc": "دخل وإنفاق متوسطان - الشريحة الأكبر والأكثر استقرارًا",
+      "name_en": "Average Customers",
+      "desc_en": "Medium income and spending - the largest, most stable segment",
+      "income": 54.1,
+      "spending": 51.8,
+      "size": 44
+    }
+  },
+  "silhouette_by_k": {
+    "2": 0.402,
+    "3": 0.481,
+    "4": 0.585,
+    "5": 0.653,
+    "6": 0.593,
+    "7": 0.532,
+    "8": 0.486,
+    "9": 0.431,
+    "10": 0.409
+  }
+}
